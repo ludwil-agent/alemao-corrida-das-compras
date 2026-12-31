@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>ALEMÃO — A Corrida das Compras | Rigas Supermercados</title>
-<meta name="description" content="Ajude o Alemão, mascote da Rigas Supermercados, a pegar toda a lista de compras em 3 minutos e chegar ao caixa 01. Jogo 3D grátis no navegador.">
+<title>ALEMÃO — The Shopping Race | Rigas Supermercados</title>
+<meta name="description" content="Help Alemão, the Rigas Supermercados mascot, grab the whole shopping list in 3 minutes and reach checkout 01. Free 3D browser game.">
 <link rel="icon" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -30,6 +30,13 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b2a4a;font
 #gpsWrap{position:absolute;right:8px;top:calc(8px + env(safe-area-inset-top));margin-top:0;transform:translateY(0)}
 #minimap{position:absolute;right:8px;width:150px;height:112px;border-radius:12px;border:3px solid rgba(255,214,0,.9);box-shadow:0 6px 20px rgba(0,0,0,.4);background:#08305e}
 #objective{position:absolute;top:calc(66px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(6,42,94,.9);border:2px solid #ffd600;color:#fff;font-weight:900;border-radius:999px;padding:5px 16px;font-size:clamp(13px,3.4vw,18px);white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
+#bubble{position:absolute;left:50%;top:34%;transform:translate(-50%,-100%);background:#fff;color:#123;border:3px solid #0d47a1;border-radius:18px;padding:8px 14px;font-weight:900;font-size:clamp(14px,4vw,19px);max-width:78vw;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.4);opacity:0;pointer-events:none;z-index:7}
+#bubble:after{content:"";position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);border:8px solid transparent;border-top:12px solid #0d47a1;border-bottom:0}
+#btnGrab{position:absolute;right:18px;bottom:calc(216px + env(safe-area-inset-bottom));width:92px;height:92px;font-size:34px;background:radial-gradient(circle at 35% 30%,#fff59d,#f9a825 72%);color:#4e2600;pointer-events:auto;animation:grabPulse .55s infinite alternate;z-index:6}
+#btnGrab small{font-size:15px;letter-spacing:.5px}
+@keyframes grabPulse{from{transform:scale(1)}to{transform:scale(1.09)}}
+.flagbtn{font-size:30px;line-height:1;background:#fff;border:3px solid #90caf9;border-radius:16px;padding:7px 16px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.flagbtn.active{border-color:#f9a825;background:#fff8e1;transform:scale(1.06)}
 #toast{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.78);border-radius:12px;padding:8px 18px;font-weight:800;font-size:17px;opacity:0;transition:opacity .25s;white-space:nowrap;max-width:96vw}
 #boostWrap{position:absolute;right:14px;bottom:calc(196px + env(safe-area-inset-bottom));width:104px;background:rgba(0,0,0,.55);border-radius:12px;padding:6px 8px;font-size:11px;font-weight:900;letter-spacing:1px;text-align:center}
 #boostBar{height:12px;background:#263238;border-radius:6px;overflow:hidden;margin-top:3px}
@@ -38,7 +45,12 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b2a4a;font
    redondo à esquerda e só dois botões redondos à direita — RÁPIDO em cima,
    ANDAR embaixo. Nada de botões encavalados. */
 #joystick{position:absolute;left:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;pointer-events:auto;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.28),rgba(6,42,94,.55) 68%);border:3px solid rgba(255,255,255,.75);box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 -8px 16px rgba(0,0,0,.3);touch-action:none}
-#joystick .joyArrows{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 10px;color:rgba(255,255,255,.85);font-size:22px;font-weight:900;pointer-events:none}
+#joystick .joyArrows{position:absolute;inset:0;color:rgba(255,255,255,.85);font-size:19px;font-weight:900;pointer-events:none}
+#joystick .joyArrows span{position:absolute}
+#joystick .joyArrows .jaU{top:4px;left:50%;transform:translateX(-50%)}
+#joystick .joyArrows .jaD{bottom:4px;left:50%;transform:translateX(-50%)}
+#joystick .joyArrows .jaL{left:7px;top:50%;transform:translateY(-50%)}
+#joystick .joyArrows .jaR{right:7px;top:50%;transform:translateY(-50%)}
 #joyKnob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#90caf9,#1565c0 72%);border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 -6px 0 rgba(0,0,0,.25);pointer-events:none}
 #pedals{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:auto}
 .btn{border-radius:50%;border:3px solid rgba(255,255,255,.92);color:#fff;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.48),inset 0 -6px 0 rgba(0,0,0,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;touch-action:none}
@@ -78,6 +90,7 @@ select,input[type=range]{accent-color:#0d47a1}
  #stats .chip{font-size:12px;padding:2px 9px}
  #sideBtns{top:calc(172px + env(safe-area-inset-top))}
  #boostWrap{bottom:calc(182px + env(safe-area-inset-bottom));right:10px;width:92px}
+ #btnGrab{width:84px;height:84px;right:12px;bottom:calc(202px + env(safe-area-inset-bottom))}
 }
 </style>
 </head>
@@ -91,29 +104,31 @@ select,input[type=range]{accent-color:#0d47a1}
     <div class="chip">💰 <span id="balance">R$ 200,00</span></div>
   </div>
   <div id="topbar"><div id="timer">03:00</div></div>
-  <div id="objective">🛒 Pegue os produtos da lista!</div>
+  <div id="objective">🛒 Grab the items on the list!</div>
   <div id="listPanel" class="panel">
-    <h3><span id="listTitle">📋 Lista de compras</span><span>🛒</span></h3>
+    <h3><span id="listTitle">📋 Shopping list</span><span>🛒</span></h3>
     <ul id="listItems"></ul>
-    <div id="progress">COMPRAS: 0/10</div>
+    <div id="progress">SHOPPING DONE: 0/10</div>
   </div>
   <canvas id="minimap" width="300" height="224"></canvas>
   <div id="sideBtns">
     <button class="sbtn" id="btnMap" title="Mapa (M)">🗺️</button>
     <button class="sbtn" id="btnList" title="Lista (L)">📋</button>
     <button class="sbtn" id="btnSound" title="Som">🔊</button>
-    <button class="sbtn" id="btnLang" title="PT/EN">PT</button>
+    <button class="sbtn" id="btnLang" title="🇺🇸 English / 🇧🇷 Português" style="font-size:15px">🇺🇸🇧🇷</button>
   </div>
-  <div id="boostWrap"><span id="boostLabel">⚡ RÁPIDO</span><div id="boostBar"><div id="boostFill"></div></div></div>
+  <div id="boostWrap"><span id="boostLabel">⚡ FAST</span><div id="boostBar"><div id="boostFill"></div></div></div>
   <div id="checkoutMsg" class="hidden"></div>
   <div id="toast"></div>
-  <div id="joystick" aria-label="Joystick esquerda e direita">
-    <div class="joyArrows"><span>◀</span><span>▶</span></div>
+  <div id="bubble"></div>
+  <div id="joystick" aria-label="Joystick: forward, back, left and right">
+    <div class="joyArrows"><span class="jaU">▲</span><span class="jaD">▼</span><span class="jaL">◀</span><span class="jaR">▶</span></div>
     <div id="joyKnob"></div>
   </div>
+  <button class="btn hidden" id="btnGrab">🐾<small id="grabLabel">GRAB!</small></button>
   <div id="pedals">
-    <button class="btn" id="btnFast">⚡<small id="fastLabel">RÁPIDO</small></button>
-    <button class="btn" id="btnWalk">▲<small id="walkLabel">ANDAR</small></button>
+    <button class="btn" id="btnFast">⚡<small id="fastLabel">FAST</small></button>
+    <button class="btn" id="btnWalk">▲<small id="walkLabel">WALK</small></button>
   </div>
 </div>
 
@@ -123,30 +138,33 @@ select,input[type=range]{accent-color:#0d47a1}
   <div class="card panel">
     <div style="font-size:44px;line-height:1">🐶🛒</div>
     <h1>ALEMÃO</h1>
-    <h2>A CORRIDA DAS COMPRAS</h2>
-    <p id="menuText">O Alemão, mascote da <b>Rigas Supermercados</b>, tem <b>3 minutos</b> para pegar os <b>10 produtos da lista</b> nos 10 corredores, coletar moedas e tickets e finalizar no <b>caixa 01</b>. Se conseguir, <b>ganha a compra</b>! Se o tempo acabar… a compra é por conta dele. 😬</p>
-    <p style="font-size:13.5px">🎮 <b>Joystick</b> para virar, botão <b>ANDAR</b> e botão <b>RÁPIDO</b> em cima dele — ou WASD/setas + Shift no teclado. Passe pelo produto brilhando para pegar. Siga a linha do GPS no chão!</p>
-    <button class="bigbtn" id="btnPlay">▶ JOGAR</button>
+    <h2 id="menuSubtitle">THE SHOPPING RACE</h2>
+    <p id="menuText">Alemão, the <b>Rigas Supermercados</b> mascot, has <b>3 minutes</b> to grab the <b>10 items on the list</b> across the 10 aisles, collect coins and tickets and finish at <b>checkout 01</b>. Make it in time and he <b>wins the groceries</b>! Run out of time… and the groceries are on him. 😬</p>
+    <p id="menuControls" style="font-size:13.5px">🎮 <b>Joystick</b> moves forward, back, left and right; <b>WALK</b> and <b>FAST</b> buttons set the speed — or WASD/arrows + Shift. Drag the screen to spin the camera. Stop by the glowing item and tap <b>GRAB!</b> Follow the GPS line on the floor!</p>
+    <div class="row" style="margin:4px 0 2px">
+      <button class="flagbtn" id="btnLangEN" title="English">🇺🇸</button>
+      <button class="flagbtn" id="btnLangPT" title="Português">🇧🇷</button>
+    </div>
+    <button class="bigbtn" id="btnPlay">▶ PLAY</button>
     <div class="row">
-      <label style="color:#123;font-weight:800;font-size:13px">Qualidade
-        <select id="quality"><option value="auto">AUTO</option><option value="ultra">ULTRA</option><option value="alto">ALTO</option><option value="leve">LEVE</option></select>
+      <label style="color:#123;font-weight:800;font-size:13px"><span id="qualityLabel">Quality</span>
+        <select id="quality"><option value="auto">AUTO</option><option value="ultra">ULTRA</option><option value="alto" id="optAlto">HIGH</option><option value="leve" id="optLeve">LIGHT</option></select>
       </label>
       <label style="color:#123;font-weight:800;font-size:13px">🔊 <input type="range" id="volume" min="0" max="100" value="80"></label>
-      <button class="ghostbtn" id="btnLangMenu">PT / EN</button>
     </div>
-    <p style="font-size:12px;color:#567">Feito com assistência de IA · desenhado e dirigido por Wilson de Jesus (Ludwil Unity) · Rigas Supermercados</p>
+    <p id="menuCredit" style="font-size:12px;color:#567">Made with AI assistance · designed and directed by Wilson de Jesus (Ludwil Unity) · Rigas Supermercados</p>
   </div>
 </div>
 
 <div class="overlay hidden" id="endScreen">
   <div class="card panel">
     <div id="endEmoji" style="font-size:52px;line-height:1">🏆</div>
-    <h1 id="endTitle" style="font-size:clamp(26px,7vw,42px)">PARABÉNS!</h1>
+    <h1 id="endTitle" style="font-size:clamp(26px,7vw,42px)">CONGRATULATIONS!</h1>
     <p id="endText"></p>
     <div class="results" id="endResults"></div>
-    <button class="bigbtn" id="btnNext">PRÓXIMA FASE ▶</button>
-    <button class="ghostbtn" id="btnRetry">↻ TENTAR NOVAMENTE</button>
-    <button class="ghostbtn" id="btnHome">🏠 VOLTAR AO INÍCIO</button>
+    <button class="bigbtn" id="btnNext">NEXT LEVEL ▶</button>
+    <button class="ghostbtn" id="btnRetry">↻ TRY AGAIN</button>
+    <button class="ghostbtn" id="btnHome">🏠 BACK TO START</button>
   </div>
 </div>
 

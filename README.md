@@ -10,14 +10,21 @@ Conseguiu no tempo? **Ganha a compra!** O tempo acabou? A compra é por conta de
 (publicado em 31/12/2026 com o ok do Wilson, para ele testar)
 
 ## Como jogar
-- **Celular:** joystick redondo para virar e só dois botões — **ANDAR** e, em
-  cima dele, **RÁPIDO** (igual ao jogo do gatinho).
-- **Computador:** WASD/setas, Shift = rápido, M = mapa, L = lista.
+- **Celular:** joystick redondo anda para **frente, trás e para os lados**;
+  **ANDAR** e, em cima dele, **RÁPIDO** são a velocidade (igual ao jogo do
+  gatinho). Soltar tudo para com freio suave. **Arraste a tela para girar a
+  câmera** e ver o mercado e o rostinho dele.
+- **Computador:** WASD/setas nas quatro direções, Shift = rápido, E = pegar,
+  M = mapa, L = lista.
 - A **lista é aleatória e espalhada** a cada partida, com saltos grandes entre
   corredores; o último item fica bem longe do caixa, para vir rasgando até lá.
   Você começa livre, de cara para o primeiro corredor.
 - Siga a **linha do GPS** no chão e o mini mapa; o produto da lista pisca com
-  seta e feixe de luz. Passe por ele para pegar.
+  seta e feixe de luz. **Pare no lugar certo e toque PEGAR!** — ele estica a
+  mãozinha, toca no produto e ele vai para o carrinho.
+- Ele **conversa em balõezinhos**: reclama do tempo, pede para acelerar no
+  caixa e pede licença com educação a quem está no caminho.
+- **Inglês primeiro**, com bandeirinhas 🇺🇸/🇧🇷 trocando tudo.
 - Cronômetro: amarelo aos 60s, vermelho aos 30s, alerta nos 10s finais — e ele
   **não para** nem na fila do caixa.
 
@@ -27,8 +34,8 @@ Supermercado gigante e bem amplo, como uma cidade, com corredores largos e
 laticínios, açougue, hortifrúti, congelados, higiene, limpeza, padaria e café),
 clientes circulando, funcionários repondo, freezers, placas de oferta, moedas
 douradas e tickets de desconto, fila e leitura de produtos no caixa 01, telas
-de vitória e derrota com saldo/dívida salvos no aparelho, português primeiro com
-botão PT/EN, áudio sintetizado com botão de volume e qualidade adaptativa
+de vitória e derrota com saldo/dívida salvos no aparelho, inglês primeiro com
+bandeirinhas 🇺🇸/🇧🇷, áudio sintetizado com botão de volume e qualidade adaptativa
 AUTO/ULTRA/ALTO/LEVE para celular fraco.
 
 ## Rodar localmente

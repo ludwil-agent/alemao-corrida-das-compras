@@ -63,6 +63,39 @@ Wilson testou e pediu, com as palavras dele:
 - Testes atualizados: 44/44. Capturas novas em `screenshots/` (menu, início,
   corredor, produto, cachorrinho de perto, caixa, vitória, derrota).
 
+## 31/12/2026 — segundo feedback do Wilson jogando (14:56, aplicado e publicado)
+Wilson testou a versão nova e pediu mais, com as palavras dele:
+- **Movimento para todos os lados**: "ele só vai pra frente, eu quero que ele
+  vai pros lados também" — joystick redondo agora aponta a direção (frente,
+  trás, esquerda, direita) relativa à câmera; **ANDAR** e **RÁPIDO** em cima
+  são a velocidade; soltar tudo para com freio suave (o "parar" dele).
+  WASD/setas nas quatro direções. Segurar p/ o lado não gira a câmera junto
+  (defeito achado no teste dirigindo e corrigido).
+- **Câmera que gira**: arrastar a tela gira ao redor dele para ver o resto do
+  mercado, o rostinho dele e os materiais nas prateleiras; encurta sem
+  atravessar prateleira/parede e volta a acompanhar atrás andando p/ frente.
+- **Mais espaço**: mercado ainda maior (192×124), corredores com 10,5 de
+  largura livre, prateleiras bem distantes e fundo/frente bem espaçoso para
+  virar p/ esquerda/direita no fim do corredor.
+- **Pegar tocando**: nada de passar perto e pegar. Ele para no lugar certo,
+  o botão redondo **PEGAR!** aparece (ou toque no produto brilhando), ele
+  estica a mãozinha, toca com brilho/som e o produto voa para o carrinho.
+- **Lista bem doida**: continua aleatória e espalhada, indo e voltando entre
+  corredores, último item longe do caixa. Velocidades ANDAR 19 / RÁPIDO 30;
+  percurso típico ~1.436u ≈ 144s, pior sorteado ~166s — vencível nos 3 min.
+- **Inglês primeiro com bandeirinhas**: a página inicial/história vem em
+  inglês; 🇺🇸 = tudo em inglês, 🇧🇷 = tudo em português (menu, história, HUD,
+  botões, balões, vitória/derrota, placas).
+- **Balõezinhos dele conversando**: sobre a cabecinha, com latidinho —
+  "estou sufocado", "preciso acelerar", o tempo real que falta aos 60/30/10s,
+  no caixa pedindo para acelerar e, com alguém no caminho, "com licença, dá
+  espaço pra mim passar?" — para as pessoas entenderem o que acontece.
+- Testes: 65/65 automatizados + teste dirigindo de verdade no navegador em
+  tamanho de celular (joystick 4 direções, parar, ANDAR/RÁPIDO, câmera
+  girando, PEGAR tocando, bandeirinhas, balões). Capturas novas em
+  `screenshots/` (menu, início, rosto, balão, pegando, corredor, produto,
+  caixa, vitória, derrota, cachorrinho).
+
 ## Próximos passos (aguardando Wilson)
 1. Wilson jogar a versão nova e aprovar/ajustar.
 2. Vitrines (AI Lounge etc.) só depois do ok dele.

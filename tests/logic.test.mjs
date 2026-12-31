@@ -57,8 +57,8 @@ s=G.settleDefeat(st);
 ok(!s.paid&&st.balance===0&&st.debt>90,"sem saldo, vira dívida registrada");
 /* mercado amplo (Wilson, 31/12/2026) */
 const corridorW=2*(G.WORLD.shelfOff-G.WORLD.shelfHalfW);
-ok(corridorW>=8,"corredores bem largos: "+corridorW.toFixed(1)+" de largura livre");
-ok(G.WORLD.maxX-G.WORLD.minX>=150&&G.WORLD.maxZ-G.WORLD.minZ>=95,"mercado gigante como uma cidade");
+ok(corridorW>=10,"corredores bem largos, prateleiras distantes: "+corridorW.toFixed(1)+" de largura livre");
+ok(G.WORLD.maxX-G.WORLD.minX>=190&&G.WORLD.maxZ-G.WORLD.minZ>=120,"mercado gigante como uma cidade, fundo espaçoso p/ virar");
 /* lista aleatória espalhada + último longe do caixa + início livre */
 function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 let ordersOk=true,lastFarOk=true,spawnOk=true,routes=[];
@@ -67,8 +67,8 @@ for(let s=1;s<=80;s++){
  if(new Set(stx.order).size!==10)ordersOk=false;
  for(let i=1;i<10;i++)if(Math.abs(stx.order[i]-stx.order[i-1])<4)ordersOk=false;
  const last=stx.items[9];
- if(last.aisle<8||last.z>-30)lastFarOk=false;
- if(Math.hypot(last.x-G.CAIXA1.queueX,last.z-G.CAIXA1.queueZ)<120)lastFarOk=false;
+ if(last.aisle<8||last.z>-40)lastFarOk=false;
+ if(Math.hypot(last.x-G.CAIXA1.queueX,last.z-G.CAIXA1.queueZ)<150)lastFarOk=false;
  const sp=G.spawnPointFor(stx.order);
  if(sp.x!==G.WORLD.aisleX(stx.order[0])||sp.heading!==Math.PI||G.collide(sp.x,sp.z,1.05))spawnOk=false;
  routes.push(G.routeLength(stx));
@@ -82,31 +82,74 @@ ok(distinctOrders.size>=25,"ordem muda de partida para partida ("+distinctOrders
 const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
 const js=readFileSync(new URL("../game.js",import.meta.url),"utf8");
 ok(html.includes('id="joystick"')&&html.includes('id="btnWalk"')&&html.includes('id="btnFast"'),"joystick redondo + botões ANDAR e RÁPIDO");
-ok(html.includes("ANDAR")&&html.includes("RÁPIDO"),"botões escritos ANDAR e RÁPIDO");
+ok(js.includes("ANDAR")&&js.includes("RÁPIDO")&&html.includes("WALK")&&html.includes("FAST"),"botões ANDAR/RÁPIDO e WALK/FAST (inglês primeiro)");
 ok(!/btnLeft|btnRight|btnGas|btnBrake|btnBoost|btnInteract|ACELERA/.test(html+js),"sem botões antigos encavalados");
-ok(js.includes("steerAnalog")&&js.includes('bindHold("btnWalk","gas")')&&js.includes('bindHold("btnFast","fast")'),"joystick vira, ANDAR anda, RÁPIDO corre");
+ok(js.includes("keys.joyX")&&js.includes("keys.joyY")&&js.includes('bindHold("btnWalk","gas")')&&js.includes('bindHold("btnFast","fast")'),"joystick p/ todos os lados, ANDAR anda, RÁPIDO corre");
 /* colisão */
-ok(G.collide(G.spawnPointFor([4]).x,31.5,.9)===false,"ponto de partida livre");
+ok(G.collide(G.spawnPointFor([4]).x,38,.9)===false,"ponto de partida livre");
 const shelf=G.SHELVES[0];
 ok(G.collide((shelf.minX+shelf.maxX)/2,(shelf.minZ+shelf.maxZ)/2,.9)===true,"não atravessa prateleira");
 ok(G.collide(0,G.CHECKOUTS[3].z,1)===true,"não atravessa balcão de caixa");
-ok(G.collide(90,0,1)===true,"não sai do mercado");
+ok(G.collide(110,0,1)===true,"não sai do mercado");
 ok(G.collide(G.CAIXA1.queueX,G.CAIXA1.queueZ,1)===false,"fila do caixa 01 é acessível");
 /* GPS */
-const path=G.findPath(G.WORLD.aisleX(4),31.5,G.WORLD.aisleX(9),-36);
+const path=G.findPath(G.WORLD.aisleX(4),38,G.WORLD.aisleX(9),-48);
 ok(path.length>5,"GPS traça caminho até o corredor 10");
 ok(path.every(p=>!G.collide(p.x,p.z,.55)||p===path[path.length-1]),"caminho do GPS não cruza prateleiras");
 const last=path[path.length-1];
-ok(Math.hypot(last.x-G.WORLD.aisleX(9),last.z+36)<.1,"GPS termina no destino");
+ok(Math.hypot(last.x-G.WORLD.aisleX(9),last.z+48)<.1,"GPS termina no destino");
 const path2=G.findPath(G.WORLD.aisleX(0),-30,G.CAIXA1.queueX,G.CAIXA1.queueZ);
 ok(path2.length>5,"GPS volta do corredor 1 ao caixa 01");
-/* equilíbrio: mercado maior + lista espalhada, mas vencível nos 3 minutos.
-   Velocidade média conservadora de 10 u/s (ANDAR chega a 15, RÁPIDO a 24),
-   + coletas automáticas + fila/caixa. */
+/* equilíbrio: mercado ainda maior + lista doida, mas vencível nos 3 minutos.
+   Velocidade média conservadora de 12 u/s (ANDAR chega a 19, RÁPIDO a 30),
+   + parar e pegar tocando (10 × 1,4s) + fila/caixa. */
 routes.sort((a,b)=>a-b);
 const med=routes[Math.floor(routes.length/2)],worst=routes[routes.length-1];
-const secsMed=med/10+10*1+10,secsWorst=worst/10+10*1+10;
+const secsMed=med/12+10*1.4+10,secsWorst=worst/12+10*1.4+10;
 ok(secsMed<150,`percurso típico ~${Math.round(med)}u ≈ ${Math.round(secsMed)}s < 180s`);
 ok(secsWorst<168,`pior percurso sorteado ~${Math.round(worst)}u ≈ ${Math.round(secsWorst)}s < 180s (vencível)`);
+/* movimento para todos os lados (Wilson, 31/12/2026 14:56) */
+const fwd=G.moveDir(0,-1,Math.PI),back=G.moveDir(0,1,Math.PI),
+      right=G.moveDir(1,0,Math.PI),left=G.moveDir(-1,0,Math.PI);
+ok(fwd.z<-0.99&&Math.abs(fwd.x)<0.01,"joystick p/ cima anda para frente");
+ok(back.z>0.99,"joystick p/ baixo anda para trás");
+ok(right.x>0.99&&left.x<-0.99,"joystick p/ lados anda para esquerda e direita");
+ok(G.moveDir(0.05,0.05,0).mag===0,"joystick no centro fica parado (parar)");
+const diag=G.moveDir(1,-1,Math.PI);
+ok(diag.mag===1&&diag.x>0.7&&diag.z<-0.7,"diagonal anda na diagonal");
+ok(Math.abs(G.angleDelta(3.1,-3.1))<0.1,"virada pelo caminho mais curto");
+ok(Math.abs(G.turnToward(0,Math.PI/2,0.1)-0.1)<1e-9,"cabeça vira suave p/ direção");
+/* câmera que gira sem atravessar prateleira/parede */
+let camOk=true;
+for(let k=0;k<24;k++){const yaw=k/24*Math.PI*2;
+ for(const[px,pz]of[[G.WORLD.aisleX(4),38],[G.WORLD.aisleX(0),-48],[G.WORLD.aisleX(9),30],[0,-3]]){
+  const eye=G.cameraEye(px,pz,yaw,.45,15);
+  if(eye[0]<=G.WORLD.minX+2||eye[0]>=G.WORLD.maxX-2||eye[2]<=G.WORLD.minZ+2||eye[2]>=G.WORLD.maxZ-2)camOk=false;
+  if(eye[1]<=7.6&&G.collide(eye[0],eye[2],.7))camOk=false; /* alto passa sobre a prateleira */
+ }}
+ok(camOk,"câmera gira 360° sem sair do mercado nem entrar na prateleira");
+ok(js.includes("camYaw-=dx")&&js.includes("cameraEye"),"arrastar a tela gira a câmera");
+/* pegar tocando: parar no lugar certo e esticar a mãozinha */
+const grabItem={x:10,z:-20,done:false};
+ok(G.canGrab(10,-16,0,grabItem),"parado no lugar certo pode pegar");
+ok(!G.canGrab(10,-16,9,grabItem),"passando correndo NÃO pega (tem que parar)");
+ok(!G.canGrab(10,0,0,grabItem),"longe do produto não pega");
+ok(!G.canGrab(10,-16,0,{...grabItem,done:true}),"produto já pego não pega de novo");
+ok(html.includes('id="btnGrab"')&&js.includes("startGrab")&&js.includes('pose==="grab"')||js.includes('"grab"'),
+   "botão PEGAR + animação esticando a mãozinha");
+ok(!js.includes("coleta automática"),"sem coleta automática ao passar perto");
+/* idioma com bandeirinhas, inglês primeiro */
+ok(html.includes('<html lang="en">')&&html.includes("🇺🇸")&&html.includes("🇧🇷"),
+   "página vem primeiro em inglês, com as duas bandeirinhas");
+ok(js.includes('localStorage.getItem("alemao-lang-v2")||"en"'),"inglês é o padrão");
+ok(js.includes("btnLangEN")&&js.includes("btnLangPT")&&js.includes("menuText")&&js.includes("menuControls"),
+   "bandeirinha troca menu, história, HUD e botões");
+/* balõezinhos dele conversando */
+ok(html.includes('id="bubble"')&&js.includes("sayKey")&&js.includes("speech:{"),
+   "balãozinho de fala sobre a cabecinha");
+ok(js.includes("Estou sufocado")&&js.includes("Preciso acelerar")&&js.includes("dá espaço pra mim passar"),
+   "falas do Wilson: sufocado, acelerar, pedir espaço com educação");
+ok(js.includes("time60")&&js.includes("time30")&&js.includes("time10")&&js.includes("checkout:"),
+   "fala o tempo que falta e pede p/ acelerar no caixa");
 console.log(`\n${pass} passaram, ${fail} falharam`);
 process.exit(fail?1:0);
