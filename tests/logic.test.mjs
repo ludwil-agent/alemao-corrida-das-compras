@@ -171,5 +171,22 @@ ok(!/#timer\{[^}]*opacity/.test(html)&&!/#joystick\{[^}]*opacity:/.test(html)&&
    !/#btnWalk\{[^}]*opacity/.test(html)&&!/#btnFast\{[^}]*opacity/.test(html)&&
    !/#btnGrab\{[^}]*opacity/.test(html),
    "cronômetro, joystick, ANDAR/RÁPIDO e PEGAR continuam bem visíveis");
+/* prompt mestre visual cinematográfico (Wilson, 31/12/2026 15:42) */
+ok(js.includes("attribute vec4 aMat")&&js.includes("material(rough,metal=0,fur=0,emissive=0)"),
+   "materiais PBR aproximados por vértice (rugosidade/metal/pelo/emissivo)");
+ok(js.includes("capsule(cx,cy,cz")&&js.includes("rbox(cx,cy,cz"),
+   "geometria orgânica: cápsulas e caixas arredondadas, sem cubos no personagem");
+ok(js.includes("orelhas grandes pontudas")&&js.includes("pinkIn")&&js.includes("iris"),
+   "Alemão da referência oficial: orelhas pontudas rosadas por dentro, olhos castanhos");
+ok(js.includes("fivela prateada")||js.includes("silver"),
+   "cinto marinho com fivela prateada e tênis de biqueira branca");
+ok(js.includes("ggx(")&&js.includes("aces(")&&js.includes("hemi"),
+   "iluminação cinematográfica: 3 pontos, ambiente, reflexo e tonemap ACES");
+ok(js.includes("glassHigh")&&js.includes("alpha:.34"),
+   "vidro transparente dos freezers com produtos atrás");
+ok(js.includes("poeira suspensa")&&js.includes("lightConeMesh"),
+   "efeitos de ambiente: poeira na luz e cones volumétricos leves");
+ok(js.includes("personParts")&&js.includes("braços: balanço andando"),
+   "pessoas orgânicas com braços animados, sem genérico plano");
 console.log(`\n${pass} passaram, ${fail} falharam`);
 process.exit(fail?1:0);

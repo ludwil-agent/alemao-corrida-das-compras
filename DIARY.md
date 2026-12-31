@@ -114,6 +114,46 @@ conta muito da tela do jogo e está incomodando um pouco". Pedido dele:
   com opacidade computada 0.5). Capturas `screenshots/hud-clean.png` e
   `screenshots/hud-list-open.png`.
 
+## 31/12/2026 — prompt mestre visual cinematográfico (15:42, aplicado e publicado)
+Wilson entregou um prompt mestre de transformação visual com a imagem de
+referência oficial do Alemão: "você vai mudar só o visual do jogo... deixar
+de ser um visual quadriculado de polígonos e ser mais natural e orgânico".
+Regras dele: não criar outro jogo, não apagar o projeto, não remover
+funcionalidades, preservar controles e sistemas, implementar de verdade e
+testar. O que foi feito sobre o jogo existente:
+- **Personagem refeito pela referência oficial reenviada**: cachorro branco,
+  orelhas grandes pontudas com interior rosado, olhos castanhos com íris,
+  pupila e brilho, focinho rosado modelado com narinas, cabeça levemente
+  inclinada, polo azul-celeste com mangas/gola azul-marinho, botões e
+  logotipo Rigas no peito e nas costas, calça azul-celeste, cinto marinho
+  com fivela prateada, tênis marinho de biqueira branca e cadarços, joinha
+  na tela inicial. **Troca registrada**: substitui o cachorrinho fofo de
+  orelhas caídas brancas e jardineira do pedido anterior, mantendo o estilo
+  arredondado e orgânico, sem cubos.
+- **Animação orgânica**: respiração, passada das pernas ao andar, balanço
+  das orelhas, rabinho abanando, cabeça inclinada, piscada e expressões.
+- **Materiais PBR aproximados por vértice** no motor WebGL próprio:
+  rugosidade, metalicidade, pelo/tecido orgânico com sheen e detalhe
+  procedural de fios/trama, emissivo. Madeira/papelão foscos, metal das
+  prateleiras e do carrinho, vidro transparente dos freezers com produtos
+  atrás, piso polido com reflexo, olhos e nariz brilhantes.
+- **Iluminação cinematográfica**: luz principal quente, preenchimento frio,
+  recorte/sheen, ambiente hemisférico, oclusão de contato aproximada,
+  reflexo de ambiente, névoa, tonemap ACES, vinheta suave, luminárias
+  emissivas, cones de luz volumétrica leves e poeira suspensa brilhando.
+- **Cenário e pessoas**: geometria orgânica (cápsulas e caixas
+  arredondadas), decoração (bandeirinhas, balões, plantas penduradas,
+  pontas promocionais, círculos coloridos nas entradas), clientes,
+  funcionários e operadores arredondados com cabelos variados e braços
+  animados. Mercado amplo e corredores largos preservados.
+- **Teto honesto**: é o motor WebGL próprio do jogo — sem ray tracing, sem
+  sombras dinâmicas de verdade (sombra de contato suave + oclusão
+  aproximada), pelo por textura procedural/sheen (não fios individuais) e
+  materiais PBR aproximados no shader, para continuar fluido no celular
+  fraco com qualidade adaptativa.
+- Testes: 80/80 automatizados + teste dirigindo de verdade no navegador em
+  tamanho de celular. Capturas novas em `screenshots/`.
+
 ## Próximos passos (aguardando Wilson)
 1. Wilson jogar a versão nova e aprovar/ajustar.
 2. Vitrines (AI Lounge etc.) só depois do ok dele.

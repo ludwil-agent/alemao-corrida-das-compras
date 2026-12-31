@@ -32,6 +32,16 @@ Conseguiu no tempo? **Ganha a compra!** O tempo acabou? A compra é por conta de
 - Cronômetro: amarelo aos 60s, vermelho aos 30s, alerta nos 10s finais — e ele
   **não para** nem na fila do caixa.
 
+## Visual cinematográfico (prompt mestre do Wilson, 31/12/2026)
+Transformação visual sobre o jogo existente, sem remover funcionalidades:
+personagem orgânico pela referência oficial (orelhas pontudas rosadas por
+dentro, olhos castanhos, focinho rosado, polo Rigas com gola/mangas marinho,
+cinto com fivela, tênis de biqueira branca), materiais PBR aproximados
+(rugosidade/metal/pelo/tecido/emissivo), iluminação de 3 pontos com reflexo
+de ambiente e tonemap, vidro transparente nos freezers, piso polido,
+decoração, pessoas arredondadas com braços animados, poeira na luz e
+qualidade adaptativa para celular fraco.
+
 ## O que tem na fase 1
 Supermercado gigante e bem amplo, como uma cidade, com corredores largos e
 10 corredores identificados (mercearia, doces, bebidas,
