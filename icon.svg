@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="26" fill="#29b6f6"/>
+<polygon points="34,44 26,10 52,30" fill="#ffffff"/><polygon points="94,44 102,10 76,30" fill="#ffffff"/>
+<polygon points="37,38 33,20 48,31" fill="#f4a7b9"/><polygon points="91,38 95,20 80,31" fill="#f4a7b9"/>
+<ellipse cx="64" cy="58" rx="34" ry="32" fill="#ffffff"/>
+<circle cx="50" cy="52" r="5.5" fill="#5d3413"/><circle cx="78" cy="52" r="5.5" fill="#5d3413"/>
+<ellipse cx="64" cy="66" rx="10" ry="7.5" fill="#a0524f"/>
+<path d="M50 80 Q64 90 78 80" stroke="#5d4037" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="30" y="94" width="68" height="24" rx="8" fill="#0d2a6b"/>
+<text x="64" y="112" font-family="Arial" font-weight="900" font-size="17" fill="#ffd600" text-anchor="middle">Rigas</text>
+</svg>
