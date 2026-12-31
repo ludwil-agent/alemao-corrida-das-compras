@@ -30,7 +30,14 @@
 - Testes automatizados da lógica em `tests/logic.test.mjs`; conferência visual
   em tamanho de celular em `screenshots/`.
 
+## 31/12/2026 — publicado no GitHub com o ok do Wilson
+- Wilson pediu um link para testar antes de anunciar e deu o ok expresso
+  ("Pode publicar no GitHub para eu testar" / "Tem meu ok").
+- Repositório público: https://github.com/ludwil-agent/alemao-corrida-das-compras
+- Jogar: https://ludwil-agent.github.io/alemao-corrida-das-compras/
+- Sem anúncio em vitrines ainda — Wilson testa primeiro.
+
 ## Próximos passos (aguardando Wilson)
-1. Wilson jogar localmente e aprovar/ajustar.
-2. Só depois do ok dele: publicar (GitHub/Pages/vitrines).
+1. Wilson jogar pelo link e aprovar/ajustar.
+2. Vitrines (AI Lounge etc.) só depois do ok dele.
 3. Fase 2 quando ele quiser (estrutura já preparada).

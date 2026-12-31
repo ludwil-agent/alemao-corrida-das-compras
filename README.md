@@ -5,6 +5,10 @@ Jogo 3D de navegador: o **Alemão**, mascote da **Rigas Supermercados**, tem
 supermercado gigante, coletar moedas e tickets e finalizar no **caixa 01**.
 Conseguiu no tempo? **Ganha a compra!** O tempo acabou? A compra é por conta dele.
 
+## ▶️ Jogar
+**https://ludwil-agent.github.io/alemao-corrida-das-compras/**
+(publicado em 31/12/2026 com o ok do Wilson, para ele testar)
+
 ## Como jogar
 - **Celular:** botões na tela — esquerda/direita, ACELERA, FREIO, BOOST e PEGAR.
 - **Computador:** WASD/setas, Shift = boost, E/espaço = pegar, M = mapa, L = lista.
