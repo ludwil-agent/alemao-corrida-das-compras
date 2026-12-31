@@ -369,7 +369,7 @@ function makeTexture(drawFn,w=512,h=256){
 /* Inglês primeiro, bandeirinhas 🇺🇸/🇧🇷 trocam tudo (Wilson, 31/12/2026 14:56) */
 let lang=localStorage.getItem("alemao-lang-v2")||"en";
 const T={
- pt:{objective:"🛒 Pegue os produtos da lista!",list:"📋 Lista de compras",progress:(a,b)=>`COMPRAS CONCLUÍDAS: ${a}/${b}`,
+ pt:{objective:"🛒 Pegue os produtos da lista!",list:"📋 Lista de compras",listShort:"📋 Lista",progress:(a,b)=>`COMPRAS CONCLUÍDAS: ${a}/${b}`,
   aisle:"Corredor",goCheckout:"🧾 DIRIJA-SE AO CAIXA 01!",near:"🛒 Pegando…",wrong:"Esse não está na lista! 🙈",
   got:(n)=>`✅ ${n} no carrinho!`,coin:"🪙 +R$ 0,50",ticket:"🎟️ Ticket! Bônus +R$ 5,00",
   queue:"🧾 Na fila do caixa 01…",scanning:"LENDO PRODUTOS…",registered:"COMPRA REGISTRADA!",
@@ -399,7 +399,7 @@ const T={
    goCheckout:["Agora pro caixa 01, rasgando! 🧾💨"],
    win:["GANHEI A COMPRA! 🎉🐶"],lose:["Ai... a compra é por minha conta 😢"],
    wrong:["Esse não tá na lista! 🙈"]}},
- en:{objective:"🛒 Grab the items on the list!",list:"📋 Shopping list",progress:(a,b)=>`SHOPPING DONE: ${a}/${b}`,
+ en:{objective:"🛒 Grab the items on the list!",list:"📋 Shopping list",listShort:"📋 List",progress:(a,b)=>`SHOPPING DONE: ${a}/${b}`,
   aisle:"Aisle",goCheckout:"🧾 HEAD TO CHECKOUT 01!",near:"🛒 Grabbing…",wrong:"That's not on the list! 🙈",
   got:(n)=>`✅ ${n} in the cart!`,coin:"🪙 +R$ 0.50",ticket:"🎟️ Ticket! Bonus +R$ 5.00",
   queue:"🧾 In line at checkout 01…",scanning:"SCANNING ITEMS…",registered:"PURCHASE REGISTERED!",
@@ -927,7 +927,7 @@ let camYaw=Math.PI,camPitch=.45,camDragT=0;              /* câmera que gira (Wi
 let grabT=-1,grabItem=null,grabTouched=false;            /* pegar tocando, esticando a mãozinha */
 let bubbleT=0,excuseCd=0,nearSaidFor=-1,checkoutSaid=false;
 let checkoutT=0,scannedShown=0,endShown=false,quality=localStorage.getItem("alemao-quality")||"auto";
-let fpsAcc=0,fpsN=0,fpsT=0,pixelCap=2,detailHigh=true,mapBig=false,listOpen=true,elapsed=0;
+let fpsAcc=0,fpsN=0,fpsT=0,pixelCap=2,detailHigh=true,mapBig=false,listOpen=false,elapsed=0;
 const keys={};
 function saveProfile(){profile.balance=st.balance;profile.debt=st.debt;
  localStorage.setItem("alemao-profile",JSON.stringify(profile));}
@@ -954,6 +954,7 @@ function startRun(){
  player.x=sp.x;player.z=sp.z;player.heading=sp.heading;player.speed=0;
  player.vx=0;player.vz=0;player.boost=.7;
  camYaw=sp.heading;camPitch=.45;camDragT=0;grabT=-1;grabItem=null;
+ listOpen=false;mapBig=false;$("minimap").style.width="";$("minimap").style.height="";
  nearSaidFor=-1;checkoutSaid=false;excuseCd=0;
  cameraPos=cameraEye(player.x,player.z,camYaw,camPitch,15);
  st.phase="playing";setExpr("happy",3);
@@ -1071,8 +1072,20 @@ addEventListener("keyup",e=>{const k=e.key.toLowerCase();
  if(k==="shift")keys.fast=false;});
 function toggleMap(){mapBig=!mapBig;const m=$("minimap");
  m.style.width=mapBig?"min(78vw,430px)":"";m.style.height=mapBig?"auto":"";}
-function toggleList(){listOpen=!listOpen;$("listPanel").style.display=listOpen?"":"none";positionMinimap();}
+function renderListState(){
+ const p=$("listPanel");
+ p.classList.toggle("collapsed",!listOpen);
+ p.setAttribute("aria-expanded",String(listOpen));
+ p.title=listOpen?t().list:t().listShort;
+ $("listCart").classList.toggle("hidden",!listOpen);
+ $("listTitle").textContent=listOpen?t().list:t().listShort;
+ $("btnList").title=`${t().listShort} (L)`;
+ positionMinimap();setTimeout(positionMinimap,240);
+}
+function toggleList(){listOpen=!listOpen;renderListState();}
 $("btnMap").onclick=toggleMap;$("btnList").onclick=toggleList;
+$("listPanel").onclick=toggleList;
+$("listPanel").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();toggleList();}};
 $("btnSound").onclick=()=>{AudioSys.muted=!AudioSys.muted;$("btnSound").textContent=AudioSys.muted?"🔇":"🔊";};
 function setLang(l){lang=l;localStorage.setItem("alemao-lang-v2",l);
  document.documentElement.lang=lang==="pt"?"pt-BR":"en";
@@ -1144,14 +1157,14 @@ $("btnGrab").onclick=()=>startGrab();
 /* ---- HUD ---- */
 function positionMinimap(){
  const list=$("listPanel"),mm=$("minimap");
- const top=listOpen?list.offsetTop+list.offsetHeight+8:8;
+ const top=list.offsetTop+list.offsetHeight+8;
  mm.style.top=`calc(${top}px + env(safe-area-inset-top))`;
 }
 function updateHUD(rebuildList){
  $("coins").textContent=st.coins;$("tickets").textContent=st.tickets;
  $("balance").textContent=fmtBRL(st.balance);
- $("listTitle").textContent=t().list;
  $("progress").textContent=t().progress(st.collected,st.items.length);
+ renderListState();
  if(rebuildList){
   $("listItems").innerHTML=st.items.map(it=>
    `<li class="${it.done?"done":""}">${it.done?"✅":"⬜"} ${lang==="pt"?it.pt:it.en}
@@ -1497,12 +1510,19 @@ itemMeshes=st.items.map(itemMeshFor);
 player.heading=0;setExpr("happy",99);
 setLang(lang);
 applyQuality();updateHUD(true);
-/* cenas de conferência visual: ?shot=menu|start|aisle|product|dog|checkout|victory|defeat */
+/* cenas de conferência visual: ?shot=menu|start|aisle|product|dog|checkout|victory|defeat|hudclean|hudlist */
 const shot=new URLSearchParams(location.search).get("shot");
 if(shot){
  startRun();
  if(shot==="menu"){$("btnHome").click();}
  if(shot==="start"){people.forEach(p=>{if(!p.queue)p.z-=36;});}
+ if(shot==="hudclean"||shot==="hudlist"){ /* tela limpa x lista aberta (Wilson 15:22) */
+  setLang("pt");st.items[0].done=true;st.items[1].done=true;st.collected=2;
+  st.coins=23;st.tickets=14;st.balance=281.5;st.time=80;bubbleT=0;$("bubble").style.opacity=0;
+  player.x=WORLD.aisleX(2);player.z=18;player.heading=Math.PI;camYaw=Math.PI;
+  cameraPos=cameraEye(player.x,player.z,camYaw,camPitch,15);people.forEach(p=>p.z-=32);
+  updateHUD(true);if(shot==="hudlist")toggleList();
+ }
  if(shot==="aisle"){player.x=WORLD.aisleX(2);player.z=18;player.heading=Math.PI;camYaw=Math.PI;
   cameraPos=cameraEye(player.x,player.z,camYaw,camPitch,15);people.forEach(p=>p.z-=32);}
  if(shot==="product"){st.items[0].done=true;st.items[1].done=true;st.collected=2;
@@ -1539,7 +1559,7 @@ if(shot){
  refreshPath();
 }
 requestAnimationFrame(frame);
-window.__alemao={st:()=>st,player,startRun,tryInteract,startGrab,sayKey,setLang,keys,
+window.__alemao={st:()=>st,player,startRun,tryInteract,startGrab,sayKey,setLang,keys,toggleList,listOpen:()=>listOpen,
  cam:()=>({camYaw,camPitch}),setCam:(y,p)=>{camYaw=y;camPitch=p;camDragT=99;},
  grab:()=>grabT,lang:()=>lang,step:(dt=.033)=>{update(dt);render(dt);},sim:(dt=.033)=>update(dt)};
 }

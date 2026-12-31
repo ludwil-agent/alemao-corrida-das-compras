@@ -22,6 +22,10 @@ Conseguiu no tempo? **Ganha a compra!** O tempo acabou? A compra é por conta de
 - Siga a **linha do GPS** no chão e o mini mapa; o produto da lista pisca com
   seta e feixe de luz. **Pare no lugar certo e toque PEGAR!** — ele estica a
   mãozinha, toca no produto e ele vai para o carrinho.
+- **Tela limpa:** a lista nasce recolhida num quadradinho pequeno escrito
+  **Lista/List** no topo; toque para abrir e ver o que falta, toque de novo
+  para recolher. O mini mapa fica com **50% de opacidade** e os outros
+  painéis/ferramentas são translúcidos, para ver mais o jogo.
 - Ele **conversa em balõezinhos**: reclama do tempo, pede para acelerar no
   caixa e pede licença com educação a quem está no caminho.
 - **Inglês primeiro**, com bandeirinhas 🇺🇸/🇧🇷 trocando tudo.

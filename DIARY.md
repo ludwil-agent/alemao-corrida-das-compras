@@ -96,6 +96,24 @@ Wilson testou a versão nova e pediu mais, com as palavras dele:
   `screenshots/` (menu, início, rosto, balão, pegando, corredor, produto,
   caixa, vitória, derrota, cachorrinho).
 
+## 31/12/2026 — tela limpa a pedido do Wilson (15:22, aplicado e publicado)
+Wilson mandou print do celular marcando a lista de compras: "ela está tomando
+conta muito da tela do jogo e está incomodando um pouco". Pedido dele:
+- **Lista pequenininha**: quadradinho pequeno lá em cima escrito "Lista"
+  (inglês: "List"); clicando, ela cresce do jeito que estava, mostrando o
+  que falta; clicando de novo, recolhe. Por padrão, recolhida em toda partida
+  (o botão lateral 📋 e a tecla L fazem o mesmo).
+- **Mini mapa com 50% de opacidade**, para ver o jogo através dele; ele
+  acompanha a altura da lista aberta/recolhida.
+- **Outras ferramentas discretas/translúcidas**: contadores do topo, objetivo,
+  botões laterais (mapa, lista, som, bandeirinhas), medidor de rápido e botão
+  de apoio mais transparentes — "deixa a tela bem mais limpa, só pra ver o
+  jogo". Cronômetro, joystick, ANDAR/RÁPIDO e PEGAR continuam bem visíveis.
+- Testes: 72/72 automatizados + clique real no navegador em 390×844
+  (nasce recolhida 82×29, abre para a lista completa, recolhe de novo; mapa
+  com opacidade computada 0.5). Capturas `screenshots/hud-clean.png` e
+  `screenshots/hud-list-open.png`.
+
 ## Próximos passos (aguardando Wilson)
 1. Wilson jogar a versão nova e aprovar/ajustar.
 2. Vitrines (AI Lounge etc.) só depois do ok dele.

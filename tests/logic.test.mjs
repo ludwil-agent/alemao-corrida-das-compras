@@ -151,5 +151,25 @@ ok(js.includes("Estou sufocado")&&js.includes("Preciso acelerar")&&js.includes("
    "falas do Wilson: sufocado, acelerar, pedir espaço com educação");
 ok(js.includes("time60")&&js.includes("time30")&&js.includes("time10")&&js.includes("checkout:"),
    "fala o tempo que falta e pede p/ acelerar no caixa");
+/* tela limpa: lista pequenininha recolhida + HUD translúcida (Wilson, 15:22) */
+ok(html.includes('id="listPanel" class="panel collapsed"')&&html.includes('aria-expanded="false"'),
+   "lista nasce recolhida num quadradinho pequeno");
+ok(js.includes('listShort:"📋 Lista"')&&js.includes('listShort:"📋 List"'),
+   "quadradinho escrito Lista em português e List em inglês");
+ok(js.includes("listOpen=false")&&js.includes("function toggleList()")&&
+   js.includes('$("listPanel").onclick=toggleList')&&js.includes('$("btnList").onclick=toggleList'),
+   "clicar na lista abre/cresce e clicar de novo recolhe");
+ok(js.includes('p.classList.toggle("collapsed",!listOpen)')&&
+   js.includes('p.setAttribute("aria-expanded",String(listOpen))'),
+   "estado aberto/recolhido fica marcado no painel");
+ok(/#minimap\{[^}]*opacity:\.5/.test(html),"mini mapa com 50% de opacidade");
+ok(/\.chip\{[^}]*rgba\(6,42,94,\.52\)/.test(html)&&
+   /#objective\{[^}]*rgba\(6,42,94,\.55\)/.test(html)&&
+   /\.sbtn\{[^}]*rgba\(6,42,94,\.52\)/.test(html),
+   "contadores, objetivo e ferramentas laterais translúcidos");
+ok(!/#timer\{[^}]*opacity/.test(html)&&!/#joystick\{[^}]*opacity:/.test(html)&&
+   !/#btnWalk\{[^}]*opacity/.test(html)&&!/#btnFast\{[^}]*opacity/.test(html)&&
+   !/#btnGrab\{[^}]*opacity/.test(html),
+   "cronômetro, joystick, ANDAR/RÁPIDO e PEGAR continuam bem visíveis");
 console.log(`\n${pass} passaram, ${fail} falharam`);
 process.exit(fail?1:0);
