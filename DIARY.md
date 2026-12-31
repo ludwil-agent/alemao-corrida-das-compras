@@ -37,7 +37,33 @@
 - Jogar: https://ludwil-agent.github.io/alemao-corrida-das-compras/
 - Sem anúncio em vitrines ainda — Wilson testa primeiro.
 
+## 31/12/2026 — feedback do Wilson jogando (mudanças aplicadas e publicadas)
+Wilson testou e pediu, com as palavras dele:
+- **Controles**: os botões estavam "muito encavalados um em cima do outro".
+  Agora é igual ao jogo do gatinho: joystick redondo para esquerda/direita e
+  só dois botões redondos — **ANDAR** e, em cima dele, o de **andar rápido**
+  (no lugar do booster). Coleta automática ao passar pelo produto.
+- **Cachorrinho novo**: ele não gostou do Alemão quadrado ("colagem de cubos")
+  e mandou imagem nova (`alemao-novo-referencia.jpg`): cachorrinho fofo
+  arredondado e orgânico, cabeça grande branca, olhinhos pretos redondos,
+  narizinho preto, bochechas rosadas, jardineira azul-celeste com botões
+  dourados. Ajuste dele logo depois: **orelhas brancas** (na imagem eram
+  azul-escuras), "igualzinho". Identidade/uniforme Rigas e nome Alemão mantidos.
+- **Mercado mais amplo**: "como se fosse uma cidade mesmo, igual nas ruas do
+  jogo do gatinho" — corredores bem largos, uma prateleira longe da outra,
+  visual mais realista e orgânico (produtos redondos, pontas de gôndola e
+  pilares arredondados, superfícies lisinhas), mantendo luz/sombra/reflexo.
+- **Início livre**: nada de começar travado de frente para um caixa; começa de
+  cara para o primeiro corredor da lista, caixa no mapa bem no finalzinho.
+- **Lista aleatória**: nada de ordem corredor a corredor; a lista apita onde
+  buscar, bem espalhado (saltos de 4+ corredores), e o último item bem longe
+  do caixa 01 para vir rasgando até lá. Velocidades recalibradas (ANDAR 15,
+  RÁPIDO 24) para continuar vencível nos 3 minutos: percurso típico medido
+  ~1.204u ≈ 140s a 10 u/s de média conservadora, pior sorteado ~160s.
+- Testes atualizados: 44/44. Capturas novas em `screenshots/` (menu, início,
+  corredor, produto, cachorrinho de perto, caixa, vitória, derrota).
+
 ## Próximos passos (aguardando Wilson)
-1. Wilson jogar pelo link e aprovar/ajustar.
+1. Wilson jogar a versão nova e aprovar/ajustar.
 2. Vitrines (AI Lounge etc.) só depois do ok dele.
 3. Fase 2 quando ele quiser (estrutura já preparada).

@@ -31,20 +31,22 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b2a4a;font
 #minimap{position:absolute;right:8px;width:150px;height:112px;border-radius:12px;border:3px solid rgba(255,214,0,.9);box-shadow:0 6px 20px rgba(0,0,0,.4);background:#08305e}
 #objective{position:absolute;top:calc(66px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:rgba(6,42,94,.9);border:2px solid #ffd600;color:#fff;font-weight:900;border-radius:999px;padding:5px 16px;font-size:clamp(13px,3.4vw,18px);white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
 #toast{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.78);border-radius:12px;padding:8px 18px;font-weight:800;font-size:17px;opacity:0;transition:opacity .25s;white-space:nowrap;max-width:96vw}
-#boostWrap{position:absolute;left:10px;bottom:calc(118px + env(safe-area-inset-bottom));width:128px;background:rgba(0,0,0,.55);border-radius:12px;padding:6px 8px;font-size:11px;font-weight:900;letter-spacing:1px}
+#boostWrap{position:absolute;right:14px;bottom:calc(196px + env(safe-area-inset-bottom));width:104px;background:rgba(0,0,0,.55);border-radius:12px;padding:6px 8px;font-size:11px;font-weight:900;letter-spacing:1px;text-align:center}
 #boostBar{height:12px;background:#263238;border-radius:6px;overflow:hidden;margin-top:3px}
 #boostFill{height:100%;width:60%;background:linear-gradient(90deg,#ffeb3b,#ff9800,#f44336);border-radius:6px;transition:width .1s}
-.controls{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;pointer-events:auto}
-#steer{left:10px}
-#pedals{right:10px;align-items:flex-end}
-.btn{width:66px;height:66px;border-radius:50%;border:3px solid rgba(255,255,255,.9);background:radial-gradient(circle at 35% 30%,#42a5f5,#0d47a1 70%);color:#fff;font-size:26px;font-weight:900;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 -6px 0 rgba(0,0,0,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.btn small{font-size:9px;letter-spacing:.5px;margin-top:2px}
-.btn:active,.btn.on{transform:scale(.93);filter:brightness(1.25)}
-#btnGas{width:80px;height:80px;background:radial-gradient(circle at 35% 30%,#aeea00,#2e7d32 70%)}
-#btnBrake{background:radial-gradient(circle at 35% 30%,#ff8a65,#c62828 70%)}
-#btnBoost{background:radial-gradient(circle at 35% 30%,#ffe082,#ef6c00 70%)}
-#btnInteract{width:80px;height:80px;background:radial-gradient(circle at 35% 30%,#ffd54f,#f57f17 70%);opacity:.55}
-#btnInteract.ready{opacity:1;animation:pulse .45s infinite alternate}
+/* Controles iguais aos do jogo do gatinho (Wilson, 31/12/2026): joystick
+   redondo à esquerda e só dois botões redondos à direita — RÁPIDO em cima,
+   ANDAR embaixo. Nada de botões encavalados. */
+#joystick{position:absolute;left:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;pointer-events:auto;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.28),rgba(6,42,94,.55) 68%);border:3px solid rgba(255,255,255,.75);box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 -8px 16px rgba(0,0,0,.3);touch-action:none}
+#joystick .joyArrows{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 10px;color:rgba(255,255,255,.85);font-size:22px;font-weight:900;pointer-events:none}
+#joyKnob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#90caf9,#1565c0 72%);border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 -6px 0 rgba(0,0,0,.25);pointer-events:none}
+#pedals{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:auto}
+.btn{border-radius:50%;border:3px solid rgba(255,255,255,.92);color:#fff;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.48),inset 0 -6px 0 rgba(0,0,0,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;touch-action:none}
+.btn:active,.btn.on{transform:scale(.93);filter:brightness(1.28)}
+#btnFast{width:78px;height:78px;font-size:21px;background:radial-gradient(circle at 35% 30%,#ffe082,#ef6c00 72%)}
+#btnFast small{font-size:11px;letter-spacing:.6px}
+#btnWalk{width:96px;height:96px;font-size:30px;background:radial-gradient(circle at 35% 30%,#aeea00,#2e7d32 72%)}
+#btnWalk small{font-size:14px;letter-spacing:1px}
 #sideBtns{position:absolute;left:10px;top:calc(150px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;pointer-events:auto}
 .sbtn{width:48px;height:48px;border-radius:14px;border:2px solid rgba(255,255,255,.85);background:rgba(6,42,94,.9);color:#fff;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,rgba(13,71,161,.25),rgba(3,20,45,.78));padding:14px}
@@ -59,22 +61,23 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b2a4a;font
 select,input[type=range]{accent-color:#0d47a1}
 .results{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;text-align:left;color:#123;font-weight:700;margin:12px auto;max-width:420px;font-size:15px}
 .results b{text-align:right;color:#0d47a1}
-#support{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));z-index:6;background:#ff5e5b;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:6px 13px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.4);border:2px solid #fff}
+#support{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;background:#ff5e5b;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:5px 11px;font-size:11.5px;box-shadow:0 4px 14px rgba(0,0,0,.4);border:2px solid #fff;white-space:nowrap}
 .hidden{display:none!important}
 #checkoutMsg{position:absolute;top:30%;left:50%;transform:translateX(-50%);font-size:clamp(20px,6vw,36px);font-weight:900;background:rgba(6,42,94,.92);border:3px solid #ffd600;border-radius:18px;padding:12px 26px;text-align:center;white-space:nowrap}
 @media (max-width:640px){
  #timer{font-size:25px;padding:1px 12px}
- #objective{top:calc(118px + env(safe-area-inset-top));left:8px;transform:none;font-size:12px;max-width:54vw;padding:4px 10px}
+ #objective{top:calc(118px + env(safe-area-inset-top));left:8px;transform:none;font-size:12px;max-width:56vw;padding:4px 10px;white-space:normal;line-height:1.2;text-align:center}
  #listPanel{width:39vw;padding:6px 8px}#listPanel h3{font-size:12px;white-space:nowrap}
  #listItems{font-size:10.5px;line-height:1.45}
  #listItems li{white-space:nowrap;overflow:hidden}
  #progress{font-size:10.5px}
  #minimap{width:104px;height:78px}
- .btn{width:58px;height:58px}#btnGas,#btnInteract{width:70px;height:70px}
+ #joystick{width:118px;height:118px;left:12px}
+ #joyKnob{width:54px;height:54px;margin:-27px 0 0 -27px}
+ #btnFast{width:70px;height:70px}#btnWalk{width:88px;height:88px}
  #stats .chip{font-size:12px;padding:2px 9px}
  #sideBtns{top:calc(172px + env(safe-area-inset-top))}
- #support{bottom:calc(96px + env(safe-area-inset-bottom));font-size:11px;padding:5px 9px}
- #boostWrap{bottom:calc(104px + env(safe-area-inset-bottom));width:104px}
+ #boostWrap{bottom:calc(182px + env(safe-area-inset-bottom));right:10px;width:92px}
 }
 </style>
 </head>
@@ -101,18 +104,16 @@ select,input[type=range]{accent-color:#0d47a1}
     <button class="sbtn" id="btnSound" title="Som">🔊</button>
     <button class="sbtn" id="btnLang" title="PT/EN">PT</button>
   </div>
-  <div id="boostWrap">⚡ BOOST<div id="boostBar"><div id="boostFill"></div></div></div>
+  <div id="boostWrap"><span id="boostLabel">⚡ RÁPIDO</span><div id="boostBar"><div id="boostFill"></div></div></div>
   <div id="checkoutMsg" class="hidden"></div>
   <div id="toast"></div>
-  <div class="controls" id="steer">
-    <button class="btn" id="btnLeft">◀<small>ESQ</small></button>
-    <button class="btn" id="btnRight">▶<small>DIR</small></button>
+  <div id="joystick" aria-label="Joystick esquerda e direita">
+    <div class="joyArrows"><span>◀</span><span>▶</span></div>
+    <div id="joyKnob"></div>
   </div>
-  <div class="controls" id="pedals">
-    <button class="btn" id="btnBrake">🛑<small>FREIO</small></button>
-    <button class="btn" id="btnBoost">⚡<small>BOOST</small></button>
-    <button class="btn" id="btnInteract">🖐️<small>PEGAR</small></button>
-    <button class="btn" id="btnGas">▲<small>ACELERA</small></button>
+  <div id="pedals">
+    <button class="btn" id="btnFast">⚡<small id="fastLabel">RÁPIDO</small></button>
+    <button class="btn" id="btnWalk">▲<small id="walkLabel">ANDAR</small></button>
   </div>
 </div>
 
@@ -124,7 +125,7 @@ select,input[type=range]{accent-color:#0d47a1}
     <h1>ALEMÃO</h1>
     <h2>A CORRIDA DAS COMPRAS</h2>
     <p id="menuText">O Alemão, mascote da <b>Rigas Supermercados</b>, tem <b>3 minutos</b> para pegar os <b>10 produtos da lista</b> nos 10 corredores, coletar moedas e tickets e finalizar no <b>caixa 01</b>. Se conseguir, <b>ganha a compra</b>! Se o tempo acabar… a compra é por conta dele. 😬</p>
-    <p style="font-size:13.5px">🎮 Acelera, freio, esquerda/direita e botão <b>PEGAR</b> na tela — ou WASD/setas + E no teclado. Siga a linha do GPS no chão!</p>
+    <p style="font-size:13.5px">🎮 <b>Joystick</b> para virar, botão <b>ANDAR</b> e botão <b>RÁPIDO</b> em cima dele — ou WASD/setas + Shift no teclado. Passe pelo produto brilhando para pegar. Siga a linha do GPS no chão!</p>
     <button class="bigbtn" id="btnPlay">▶ JOGAR</button>
     <div class="row">
       <label style="color:#123;font-weight:800;font-size:13px">Qualidade

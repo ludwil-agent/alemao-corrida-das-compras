@@ -10,15 +10,20 @@ Conseguiu no tempo? **Ganha a compra!** O tempo acabou? A compra é por conta de
 (publicado em 31/12/2026 com o ok do Wilson, para ele testar)
 
 ## Como jogar
-- **Celular:** botões na tela — esquerda/direita, ACELERA, FREIO, BOOST e PEGAR.
-- **Computador:** WASD/setas, Shift = boost, E/espaço = pegar, M = mapa, L = lista.
+- **Celular:** joystick redondo para virar e só dois botões — **ANDAR** e, em
+  cima dele, **RÁPIDO** (igual ao jogo do gatinho).
+- **Computador:** WASD/setas, Shift = rápido, M = mapa, L = lista.
+- A **lista é aleatória e espalhada** a cada partida, com saltos grandes entre
+  corredores; o último item fica bem longe do caixa, para vir rasgando até lá.
+  Você começa livre, de cara para o primeiro corredor.
 - Siga a **linha do GPS** no chão e o mini mapa; o produto da lista pisca com
-  seta e feixe de luz. Chegue perto e aperte **PEGAR**.
+  seta e feixe de luz. Passe por ele para pegar.
 - Cronômetro: amarelo aos 60s, vermelho aos 30s, alerta nos 10s finais — e ele
   **não para** nem na fila do caixa.
 
 ## O que tem na fase 1
-Supermercado gigante com 10 corredores identificados (mercearia, doces, bebidas,
+Supermercado gigante e bem amplo, como uma cidade, com corredores largos e
+10 corredores identificados (mercearia, doces, bebidas,
 laticínios, açougue, hortifrúti, congelados, higiene, limpeza, padaria e café),
 clientes circulando, funcionários repondo, freezers, placas de oferta, moedas
 douradas e tickets de desconto, fila e leitura de produtos no caixa 01, telas

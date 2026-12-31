@@ -1,4 +1,5 @@
 import {createRequire} from "module";
+import {readFileSync} from "fs";
 const require=createRequire(import.meta.url);
 const G=require("../game.js");
 let pass=0,fail=0;
@@ -54,30 +55,58 @@ st=G.createState({balance:30,debt:0});st.phase="playing";
 st.items.forEach(i=>i.done=true);
 s=G.settleDefeat(st);
 ok(!s.paid&&st.balance===0&&st.debt>90,"sem saldo, vira dívida registrada");
+/* mercado amplo (Wilson, 31/12/2026) */
+const corridorW=2*(G.WORLD.shelfOff-G.WORLD.shelfHalfW);
+ok(corridorW>=8,"corredores bem largos: "+corridorW.toFixed(1)+" de largura livre");
+ok(G.WORLD.maxX-G.WORLD.minX>=150&&G.WORLD.maxZ-G.WORLD.minZ>=95,"mercado gigante como uma cidade");
+/* lista aleatória espalhada + último longe do caixa + início livre */
+function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+let ordersOk=true,lastFarOk=true,spawnOk=true,routes=[];
+for(let s=1;s<=80;s++){
+ const stx=G.createState(null,mulberry(s*7919));
+ if(new Set(stx.order).size!==10)ordersOk=false;
+ for(let i=1;i<10;i++)if(Math.abs(stx.order[i]-stx.order[i-1])<4)ordersOk=false;
+ const last=stx.items[9];
+ if(last.aisle<8||last.z>-30)lastFarOk=false;
+ if(Math.hypot(last.x-G.CAIXA1.queueX,last.z-G.CAIXA1.queueZ)<120)lastFarOk=false;
+ const sp=G.spawnPointFor(stx.order);
+ if(sp.x!==G.WORLD.aisleX(stx.order[0])||sp.heading!==Math.PI||G.collide(sp.x,sp.z,1.05))spawnOk=false;
+ routes.push(G.routeLength(stx));
+}
+ok(ordersOk,"lista aleatória: saltos de 4+ corredores entre itens (80 partidas)");
+ok(lastFarOk,"último item no fundo dos corredores 09/10, bem longe do caixa 01");
+ok(spawnOk,"início livre de cara para o primeiro corredor, sem colisão");
+const distinctOrders=new Set();for(let s=1;s<=40;s++)distinctOrders.add(G.makeRunOrder(mulberry(s*104729)).join(","));
+ok(distinctOrders.size>=25,"ordem muda de partida para partida ("+distinctOrders.size+"/40 distintas)");
+/* controles novos: joystick + ANDAR + RÁPIDO, sem botões encavalados */
+const html=readFileSync(new URL("../index.html",import.meta.url),"utf8");
+const js=readFileSync(new URL("../game.js",import.meta.url),"utf8");
+ok(html.includes('id="joystick"')&&html.includes('id="btnWalk"')&&html.includes('id="btnFast"'),"joystick redondo + botões ANDAR e RÁPIDO");
+ok(html.includes("ANDAR")&&html.includes("RÁPIDO"),"botões escritos ANDAR e RÁPIDO");
+ok(!/btnLeft|btnRight|btnGas|btnBrake|btnBoost|btnInteract|ACELERA/.test(html+js),"sem botões antigos encavalados");
+ok(js.includes("steerAnalog")&&js.includes('bindHold("btnWalk","gas")')&&js.includes('bindHold("btnFast","fast")'),"joystick vira, ANDAR anda, RÁPIDO corre");
 /* colisão */
-ok(G.collide(0,23,.9)===false,"ponto de partida livre");
+ok(G.collide(G.spawnPointFor([4]).x,31.5,.9)===false,"ponto de partida livre");
 const shelf=G.SHELVES[0];
 ok(G.collide((shelf.minX+shelf.maxX)/2,(shelf.minZ+shelf.maxZ)/2,.9)===true,"não atravessa prateleira");
-ok(G.collide(0,31,1)===true,"não atravessa balcão de caixa");
-ok(G.collide(60,0,1)===true,"não sai do mercado");
+ok(G.collide(0,G.CHECKOUTS[3].z,1)===true,"não atravessa balcão de caixa");
+ok(G.collide(90,0,1)===true,"não sai do mercado");
 ok(G.collide(G.CAIXA1.queueX,G.CAIXA1.queueZ,1)===false,"fila do caixa 01 é acessível");
 /* GPS */
-const path=G.findPath(0,23,G.WORLD.aisleX(9),-26);
+const path=G.findPath(G.WORLD.aisleX(4),31.5,G.WORLD.aisleX(9),-36);
 ok(path.length>5,"GPS traça caminho até o corredor 10");
 ok(path.every(p=>!G.collide(p.x,p.z,.55)||p===path[path.length-1]),"caminho do GPS não cruza prateleiras");
 const last=path[path.length-1];
-ok(Math.hypot(last.x-G.WORLD.aisleX(9),last.z+26)<.1,"GPS termina no destino");
-const path2=G.findPath(G.WORLD.aisleX(0),-20,G.CAIXA1.queueX,G.CAIXA1.queueZ);
+ok(Math.hypot(last.x-G.WORLD.aisleX(9),last.z+36)<.1,"GPS termina no destino");
+const path2=G.findPath(G.WORLD.aisleX(0),-30,G.CAIXA1.queueX,G.CAIXA1.queueZ);
 ok(path2.length>5,"GPS volta do corredor 1 ao caixa 01");
-/* percurso completo cabe nos 3 minutos (velocidade média conservadora 8 u/s) */
-let total=0,px=0,pz=23;
-const st2=G.createState(null);
-for(const it of st2.items){const p=G.findPath(px,pz,it.x,it.z);
- for(let i=1;i<p.length;i++)total+=Math.hypot(p[i].x-p[i-1].x,p[i].z-p[i-1].z);
- px=it.x;pz=it.z;}
-const pEnd=G.findPath(px,pz,G.CAIXA1.queueX,G.CAIXA1.queueZ);
-for(let i=1;i<pEnd.length;i++)total+=Math.hypot(pEnd[i].x-pEnd[i-1].x,pEnd[i].z-pEnd[i-1].z);
-const secs=total/8+10*1.2+8; /* dirigir + coletas + fila/caixa */
-ok(secs<165,`percurso completo ~${Math.round(total)}u ≈ ${Math.round(secs)}s < 180s (equilibrado)`);
+/* equilíbrio: mercado maior + lista espalhada, mas vencível nos 3 minutos.
+   Velocidade média conservadora de 10 u/s (ANDAR chega a 15, RÁPIDO a 24),
+   + coletas automáticas + fila/caixa. */
+routes.sort((a,b)=>a-b);
+const med=routes[Math.floor(routes.length/2)],worst=routes[routes.length-1];
+const secsMed=med/10+10*1+10,secsWorst=worst/10+10*1+10;
+ok(secsMed<150,`percurso típico ~${Math.round(med)}u ≈ ${Math.round(secsMed)}s < 180s`);
+ok(secsWorst<168,`pior percurso sorteado ~${Math.round(worst)}u ≈ ${Math.round(secsWorst)}s < 180s (vencível)`);
 console.log(`\n${pass} passaram, ${fail} falharam`);
 process.exit(fail?1:0);
