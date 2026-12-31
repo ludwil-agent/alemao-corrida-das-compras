@@ -257,6 +257,25 @@ class Geo{
   if(m)this.quad(this.xf(m,cx,cy,cz,a),this.xf(m,cx,cy,cz,b),this.xf(m,cx,cy,cz,c),this.xf(m,cx,cy,cz,d),xdir(m,[0,0,1]),col,uv);
   else this.quad(a,b,c,d,[0,0,1],col,uv);
  }
+ /* lente rasa rente à superfície (olho/narina fundos, Wilson 31/12 17:16):
+    disco levemente abaulado, borda em cz e centro só `depth` à frente —
+    nada de esfera saltando para fora parecendo verruga de perto/de perfil */
+ cap(cx,cy,cz,rx,ry,depth,col,m,seg=20,rings=4){
+  const P=(f,t)=>{
+   const x=cx+Math.cos(t)*rx*f,y=cy+Math.sin(t)*ry*f;
+   const z=cz+depth*(1-f*f);
+   let nx=2*depth*(x-cx)/(rx*rx),ny=2*depth*(y-cy)/(ry*ry),nz=1;
+   const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+   return{pos:[x,y,z],n:[nx,ny,nz]};};
+  for(let j=0;j<rings;j++){const f0=j/rings,f1=(j+1)/rings;
+   for(let i=0;i<seg;i++){const t0=i/seg*2*Math.PI,t1=(i+1)/seg*2*Math.PI;
+    const a=P(f0,t0),b=P(f1,t0),c=P(f1,t1),d=P(f0,t1);
+    if(m)this.quadN(this.xf(m,cx,cy,cz,a.pos),this.xf(m,cx,cy,cz,b.pos),
+      this.xf(m,cx,cy,cz,c.pos),this.xf(m,cx,cy,cz,d.pos),
+      xdir(m,a.n),xdir(m,b.n),xdir(m,c.n),xdir(m,d.n),col);
+    else this.quadN(a.pos,b.pos,c.pos,d.pos,a.n,b.n,c.n,d.n,col);
+   }}
+ }
  sphere(cx,cy,cz,r,col,m,sx=1,sy=1,sz=1,seg=16,rings=12){
   for(let j=0;j<rings;j++){const p0=j/rings*Math.PI,p1=(j+1)/rings*Math.PI;
    for(let i=0;i<seg;i++){const t0=i/seg*2*Math.PI,t1=(i+1)/seg*2*Math.PI;
@@ -962,12 +981,18 @@ function alemaoParts(){
  head.sphere(0,-.34,.66,.52,cream,null,1.02,.8,.95);              /* focinho */
  head.sphere(0,-.62,.52,.36,cream,null,1.05,.62,.8);              /* queixo */
  head.material(...GLOSS);
- head.sphere(0,-.14,1.1,.27,nose,null,1.18,.82,.78);             /* nariz rosado */
- head.material(.4,0,0,0);
- head.sphere(-.11,-.2,1.3,.07,noseDark);                          /* narinas */
- head.sphere(.11,-.2,1.3,.07,noseDark);
- head.material(.15,0,0,0);
- head.sphere(-.09,0,1.32,.055,C.white);                           /* brilho do nariz */
+ head.sphere(0,-.14,1.08,.24,nose,null,1.15,.8,.72);             /* nariz rosado */
+ /* narinas FUNDAS (Wilson, 31/12 17:16): lente escura rente à superfície
+    do nariz, com miolo ainda mais escuro — cavidade, não bolinha p/ fora */
+ for(const s of[-1,1]){
+  const tilt=mMul(mRotY(s*.38),mRotX(.32));
+  head.material(.55,0,0,0);
+  head.cap(s*.105,-.195,1.224,.058,.044,.006,noseDark,tilt);
+  head.material(.7,0,0,0);
+  head.cap(s*.105,-.195,1.228,.034,.026,.004,shade(noseDark,.55),tilt);
+ }
+ head.material(.15,0,0,.18);
+ head.cap(-.08,-.02,1.2,.05,.032,.005,C.white,mMul(mRotY(-.3),mRotX(-.38))); /* brilho rente */
  head.material(.95,0,.7,0);
  head.sphere(-.66,-.42,.58,.2,cheek,null,.9,.62,.4);              /* rosado discreto */
  head.sphere(.66,-.42,.58,.2,cheek,null,.9,.62,.4);
@@ -975,17 +1000,23 @@ function alemaoParts(){
  head.material(...FUR);
  head.capsule(-.4,.44,.82,.05,.3,cream,mRotZ(1.25),8);
  head.capsule(.4,.44,.82,.05,.3,cream,mRotZ(-1.25),8);
- /* olhos castanhos com profundidade: branco, íris, pupila e brilho */
+ /* olhos castanhos FUNDOS e encaixados (Wilson, 31/12 17:16): órbita com
+    sombra, branco, íris, pupila e brilho como lentes rasas rente à cabeça,
+    inclinadas seguindo a curvatura — de perfil/de perto lê como olho de
+    verdade, sem esfera preta saltando parecendo verruga */
  const eyeL=new Geo(),eyeR=new Geo();
  for(const[g,s]of[[eyeL,-1],[eyeR,1]]){
-  g.material(.18,0,0,0);
-  g.sphere(s*.4,.16,.82,.175,white,null,.95,1.05,.8);
+  const tilt=mMul(mRotY(s*.4),mRotX(-.14));
+  g.material(.95,0,.7,0);
+  g.cap(s*.4,.16,.766,.2,.22,.02,shade(softWhite,.86),tilt);       /* órbita */
+  g.material(.2,0,0,0);
+  g.cap(s*.4,.16,.778,.168,.188,.028,white,tilt);                  /* branco */
   g.material(.12,0,0,0);
-  g.sphere(s*.4,.16,.95,.115,iris,null,.95,1.05,.6);
-  g.sphere(s*.4,.16,1.03,.062,black,null,.95,1.05,.5);
-  g.material(.05,0,0,.35);
-  g.sphere(s*.35,.24,1.08,.04,C.white);
-  g.sphere(s*.46,.08,1.06,.022,C.white);
+  g.cap(s*.4,.16,.798,.108,.124,.016,iris,tilt);                   /* íris castanha */
+  g.cap(s*.4,.16,.808,.056,.066,.009,black,tilt);                  /* pupila */
+  g.material(.05,0,0,.4);
+  g.cap(s*.362,.228,.814,.03,.036,.004,C.white,tilt);              /* brilho */
+  g.cap(s*.448,.095,.812,.016,.019,.003,C.white,tilt);
  }
  /* orelhas grandes pontudas, interior rosado (referência oficial) */
  const earL=new Geo(),earR=new Geo();
@@ -997,19 +1028,52 @@ function alemaoParts(){
   g.material(.92,0,.6,0);
   g.cone(s*.55,.6,.17,.19,.72,pinkDeep,mMul(mRotZ(-s*.3),mScale(1,1,.3)));
  }
- /* bracinhos: manga marinho, antebraço peludo, patinha com polegar (joinha) */
+ /* bracinhos: manga marinho + antebraço peludo + pulso (a mão é peça
+    separada, aberta ou fechada conforme a pose) */
  const armL=new Geo(),armR=new Geo();
  for(const[g,s]of[[armL,-1],[armR,1]]){
   g.material(...FABRIC);
   g.capsule(s*.2,-.32,0,.34,.42,navy,mRotZ(s*.55));               /* manga azul-marinho */
   g.material(...FUR);
   g.capsule(s*.44,-.82,.04,.26,.5,white,mRotZ(s*.35));            /* antebraço */
-  g.sphere(s*.58,-1.24,.14,.27,white,null,.95,1.05,1);            /* patinha */
-  g.capsule(s*.4,-1.02,.38,.11,.3,white,mRotX(-.5));              /* polegar */
-  g.sphere(s*.72,-1.38,.3,.13,softWhite);                         /* dedinhos */
-  g.sphere(s*.58,-1.46,.36,.13,softWhite);
-  g.sphere(s*.44,-1.44,.34,.12,softWhite);
+  g.sphere(s*.5,-1.14,.1,.23,white,null,1,1.05,.85);              /* pulso gordinho */
  }
+ /* mãozinha humana fofinha estilo Disney Pixar (Wilson, 31/12 17:16):
+    palma gordinha, 4 dedos proporcionais saindo da borda da palma e
+    polegar na lateral interna da palma — nada de dedo solto perto do
+    cotovelo. Aberta p/ pegar/celebrar; fechada p/ joinha e segurar o
+    carrinho, com o polegar esticado para cima no joinha. */
+ const handGeo=(s,fist)=>{
+  const g=new Geo(),px=s*.45,py=-1.36,pz=.14;
+  g.material(...FUR);
+  g.sphere(px,py,pz,.27,white,null,.98,1.1,.74);                  /* palma gordinha */
+  g.material(.92,0,.7,0);
+  g.sphere(px,py-.02,pz+.15,.19,softWhite,null,.88,1,.42);        /* almofadinha da palma */
+  const dxs=[-.165,-.055,.055,.165],lens=[.2,.26,.24,.17],rs=[.072,.078,.076,.066];
+  g.material(...FUR);
+  for(let i=0;i<4;i++){
+   if(fist){ /* dedos dobrados em fileira na frente da palma */
+    g.capsule(px+dxs[i],py-.17,pz+.2,rs[i]+.004,.1,shade(white,.92),mRotZ(Math.PI/2),10);
+    g.sphere(px+dxs[i],py-.26,pz+.16,rs[i],softWhite);
+   }else{ /* dedos esticados, levemente abertos em leque */
+    g.capsule(px+dxs[i]*1.06,py-.24-lens[i]/2,pz+.03,rs[i],lens[i],white,
+     mMul(mRotZ(-dxs[i]*1.15),mRotX(.14)),10);
+    g.sphere(px+dxs[i],py-.22,pz+.13,rs[i]*.92,softWhite);        /* nós dos dedos */
+   }
+  }
+  if(fist){ /* polegar esticado além dos dedos dobrados (joinha legível
+               quando o braço levanta; p/ frente segurando o carrinho) */
+   g.capsule(px-s*.24,py-.38,pz+.18,.095,.42,white,mRotZ(-s*.14),10);
+   g.sphere(px-s*.29,py-.66,pz+.18,.1,white);
+  }else{ /* polegar diagonal na lateral interna da palma */
+   g.capsule(px-s*.28,py-.06,pz+.1,.085,.24,white,
+    mMul(mRotZ(s*.78),mRotX(.35)),10);
+   g.sphere(px-s*.38,py-.2,pz+.16,.082,white);
+  }
+  return g;
+ };
+ const handL=handGeo(-1,false),handR=handGeo(1,false);
+ const fistL=handGeo(-1,true),fistR=handGeo(1,true);
  /* rabinho branco peludo */
  const tail=new Geo();
  tail.material(...FUR);
@@ -1019,7 +1083,7 @@ function alemaoParts(){
  const logoF=new Geo();logoF.material(.9,0,.2,0);logoF.plane(0,2.58,.76,1.18,.74,C.white);
  const logoB=new Geo();logoB.material(.9,0,.2,0);logoB.plane(0,2.55,-.76,1.3,.82,C.white,null,true);
  const buildAll=o=>Object.fromEntries(Object.entries(o).map(([k,g])=>[k,g.build()]));
- return buildAll({body,head,eyeL,eyeR,earL,earR,armL,armR,legL,legR,tail,mouth,logoF,logoB});
+ return buildAll({body,head,eyeL,eyeR,earL,earR,armL,armR,handL,handR,fistL,fistR,legL,legR,tail,mouth,logoF,logoB});
 }
 let ALE=null;
 function drawAlemao(x,z,heading,expr,time,pose,grabP=0,speed=0){
@@ -1072,12 +1136,16 @@ function drawAlemao(x,z,heading,expr,time,pose,grabP=0,speed=0){
  if(pose==="drive"){aL=-1.12+swing*.4;aR=-1.12-swing*.4;zL=.18;zR=-.18;}
  else if(pose==="celebrate"){aL=-2.75+Math.sin(time*7)*.3;aR=-2.75-Math.sin(time*7)*.3;zL=.55;zR=-.55;}
  else if(pose==="grab"){aL=-.7;zL=.3;aR=lerp(-.8,-1.95,grabP);zR=lerp(-.15,-.4,grabP);}
- else if(pose==="thumbs"){aL=.12;zL=.42;aR=-.55;zR=2.35;} /* joinha da referência */
+ else if(pose==="thumbs"){aL=.12;zL=.42;aR=-.45;zR=2.55;} /* joinha da referência */
  else if(pose==="sad"){aL=.35;zL=.16;aR=.35;zR=-.16;}
  else{aL=swing;zL=.34;aR=-swing;zR=-.34;}
  const shoulder=(s,a,zz)=>mMul(base,mMul(mTrans(s*.55,3.02,0),
   mMul(mRotZ(zz),mRotX(a))));
  draw(ALE.armL,shoulder(-1,aL,zL));draw(ALE.armR,shoulder(1,aR,zR));
+ /* mão fechada no joinha e segurando o carrinho; aberta nas outras poses */
+ const fist=pose==="thumbs"||pose==="drive";
+ draw(fist?ALE.fistL:ALE.handL,shoulder(-1,aL,zL));
+ draw(fist?ALE.fistR:ALE.handR,shoulder(1,aR,zR));
  /* sombra de contato suave */
  drawBlob(x,z,1.7);
 }
@@ -1112,12 +1180,14 @@ function personParts(shirt,pants,skin,hair,style,employee){
  g.capsule(0,3.08,0,.2,.22,skin);                                 /* pescoço */
  g.sphere(0,3.58,0,.54,skin,null,.92,1.04,.96);                   /* cabeça */
  g.sphere(0,3.44,.46,.2,skin,null,.8,.7,.7);                      /* rosto/bochechas */
- g.material(.3,0,0,0);
- g.sphere(0,3.5,.56,.09,shade(skin,.92));                         /* nariz */
- g.material(.15,0,0,0);
- for(const s of[-1,1]){                                           /* olhos com brilho */
-  g.sphere(s*.2,3.66,.47,.065,hex("#241a12"));
-  g.material(.05,0,0,.3);g.sphere(s*.18,3.7,.52,.022,C.white);g.material(.15,0,0,0);
+ g.material(.45,0,.3,0);
+ g.sphere(0,3.5,.5,.085,shade(skin,.94),null,.85,.95,.75);        /* nariz embutido no rosto */
+ for(const s of[-1,1]){ /* olhos fundos rente ao rosto, sem bolinha saltando */
+  const tilt=mMul(mRotY(s*.42),mRotX(-.1));
+  g.material(.2,0,0,0);
+  g.cap(s*.2,3.66,.462,.062,.075,.012,hex("#241a12"),tilt);
+  g.material(.05,0,0,.35);
+  g.cap(s*.182,3.7,.472,.02,.024,.003,C.white,tilt);
  }
  g.material(.9,0,.5,0);
  if(style===0){g.sphere(0,3.86,-.08,.56,hair,null,.98,.72,.98);}  /* cabelo curto */
@@ -1136,7 +1206,10 @@ function personParts(shirt,pants,skin,hair,style,employee){
   ag.capsule(s*.16,-.3,0,.21,.4,shirt,mRotZ(s*.4));               /* manga */
   ag.material(.75,0,.55,0);
   ag.capsule(s*.34,-.78,.02,.16,.5,skin,mRotZ(s*.22));            /* antebraço */
-  ag.sphere(s*.44,-1.18,.08,.19,skin);                            /* mão */
+  ag.sphere(s*.44,-1.16,.08,.18,skin,null,.95,1.12,.72);          /* palma */
+  for(const dx of[-.09,0,.09])                                    /* dedinhos na borda da palma */
+   ag.capsule(s*.44+dx,-1.38,.1,.05,.12,skin,mRotZ(-dx*1.2),8);
+  ag.capsule(s*.44-s*.17,-1.2,.13,.055,.15,skin,mRotZ(s*.75),8);  /* polegar lateral */
  }
  return{body:g.build(),armL:armL.build(),armR:armR.build(),
   logo:employee?logo.build():null};
@@ -1919,6 +1992,18 @@ if(shot){
  if(shot==="thumbs"){player.x=WORLD.aisleX(4);player.z=38;player.heading=.3;setExpr("happy",99);
   st.phase="menu";$("menu").classList.add("hidden");$("hud").classList.add("hidden");
   shotCam=[[player.x+2.2,3.4,player.z+9],[player.x,2.8,player.z]];people.forEach(p=>p.z-=48);bubbleT=0;$("bubble").style.opacity=0;}
+ if(shot==="closeup"||shot==="profile"||shot==="hand"){
+  /* conferência de perto (Wilson, 31/12 17:16): olho/nariz fundos e mãozinha */
+  player.x=WORLD.aisleX(4);player.z=38;setExpr("happy",99);
+  st.phase="menu";$("menu").classList.add("hidden");$("hud").classList.add("hidden");
+  people.forEach(p=>p.z-=48);bubbleT=0;$("bubble").style.opacity=0;
+  if(shot==="closeup"){player.heading=.18;
+   shotCam=[[player.x+1.1,4.5,player.z+5.4],[player.x,4.1,player.z]];}
+  if(shot==="profile"){player.heading=Math.PI/2;
+   shotCam=[[player.x+1.6,4.5,player.z+6.2],[player.x+.4,4.1,player.z]];}
+  if(shot==="hand"){player.heading=.3;
+   shotCam=[[player.x+3.4,4.8,player.z+5.6],[player.x+.7,3.9,player.z]];}
+ }
  if(shot==="checkout"){st.items.forEach(i=>i.done=true);st.collected=10;
   player.x=CAIXA1.queueX;player.z=CAIXA1.queueZ;player.heading=0;
   st.phase="queue";checkoutT=3;updateHUD(true);}

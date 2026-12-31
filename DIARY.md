@@ -158,3 +158,38 @@ testar. O que foi feito sobre o jogo existente:
 1. Wilson jogar a versão nova e aprovar/ajustar.
 2. Vitrines (AI Lounge etc.) só depois do ok dele.
 3. Fase 2 quando ele quiser (estrutura já preparada).
+
+## Aprimoramento visual guardado para o futuro (pedido do Wilson, 31/12/2026 17:00)
+
+Wilson gostou do visual cinematográfico aplicado e perguntou se é o máximo de realismo sem travar o navegador. Resposta honesta registrada: é o máximo que dá para manter **fluido no celular fraco dele** (qualidade adaptativa, efeitos pesados só no detalhe alto). Forçar mais — sombra dinâmica de verdade, pelo fio a fio, reflexo em tempo real — trava o aparelho e acaba a diversão. Salto grande tipo render de estúdio da imagem de referência o navegador não entrega jogando.
+
+**Guardado para o futuro:** ainda dá para lapidar um pouco mais sem travar, em detalhes pontuais de acabamento:
+- rostinho do Alemão mais perto da referência oficial;
+- cores e luz;
+- textura das embalagens/produtos.
+
+É ganho pequeno de acabamento, não salto de realismo. Fazer só quando Wilson pedir, dizendo onde quer o capricho. O prompt mestre completo está em `PROMPT-MESTRE-VISUAL-CINEMATOGRAFICO.md` e a referência em `alemao-referencia-prompt-mestre.png`, para reaplicar o mesmo padrão em outros jogos quando ele mandar.
+
+## Conserto de perto: olhos, nariz e mãozinha (feedback do Wilson, 31/12/2026 17:16)
+
+Wilson testou no celular e mandou dois prints de perto: a parte preta/brilho
+do olho saltava para fora parecendo verruga, as narinas viraram duas
+bolinhas para fora, e os dedos estavam estranhos/desproporcionais, com dedo
+saindo perto do cotovelo. Pediu olho encaixado/fundo, narina profunda e mão
+mais humana, fofinha e gordinha estilo Disney Pixar.
+
+- **Olhos fundos**: nova geometria `cap` (lente rasa rente à superfície).
+  Órbita com sombra + branco + íris castanha + pupila + brilho como lentes
+  inclinadas seguindo a curvatura da cabeça — de frente continua expressivo,
+  de perfil/de perto não salta mais.
+- **Narinas profundas**: lente escura rente ao nariz com miolo mais escuro
+  (cavidade), nariz um pouco menor e brilho rente (sem bolinha branca).
+- **Mãozinha nova**: palma gordinha com almofadinha, 4 dedos proporcionais
+  saindo da borda da palma e polegar na lateral interna. Aberta para
+  pegar/celebrar; fechada (dedos dobrados + polegar esticado) no joinha —
+  agora à frente do peito, legível — e segurando o carrinho.
+- **Outros personagens**: clientes/funcionários/operadores com olho fundo
+  rente ao rosto, nariz embutido e dedinhos + polegar na palma.
+- Cenas de conferência de perto: `?shot=closeup|profile|hand`.
+  Capturas `screenshots/closeup.png`, `profile.png`, `hand.png`.
+- Testes: 87/87 automatizados.

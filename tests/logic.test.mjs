@@ -188,5 +188,21 @@ ok(js.includes("poeira suspensa")&&js.includes("lightConeMesh"),
    "efeitos de ambiente: poeira na luz e cones volumétricos leves");
 ok(js.includes("personParts")&&js.includes("braços: balanço andando"),
    "pessoas orgânicas com braços animados, sem genérico plano");
+/* conserto de perto (Wilson, 31/12/2026 17:16): olho/nariz fundos, mãozinha */
+ok(js.includes("cap(cx,cy,cz,rx,ry,depth"),
+   "lente rasa rente à superfície p/ olho e narina fundos");
+ok(js.includes("olhos castanhos FUNDOS")&&js.includes("g.cap(s*.4,.16,.808"),
+   "pupila encaixada em lente funda, sem esfera preta saltando");
+ok(!js.includes("g.sphere(s*.4,.16,1.03")&&!js.includes("head.sphere(-.11,-.2,1.3"),
+   "sem bolinha de pupila nem narina saltando parecendo verruga");
+ok(js.includes("narinas FUNDAS")&&js.includes("head.cap(s*.105,-.195,1.224"),
+   "narinas como cavidade escura rente ao nariz");
+ok(js.includes("mãozinha humana fofinha estilo Disney Pixar")&&
+   js.includes("handGeo")&&js.includes("fistL")&&js.includes("handR"),
+   "mãozinha gordinha com dedos na palma, aberta e fechada (joinha)");
+ok(js.includes('pose==="thumbs"||pose==="drive"'),
+   "mão fechada no joinha/carrinho, aberta p/ pegar e celebrar");
+ok(js.includes("olhos fundos rente ao rosto")&&js.includes("dedinhos na borda da palma"),
+   "clientes/funcionários/operadores sem olho de bolinha e com dedinhos");
 console.log(`\n${pass} passaram, ${fail} falharam`);
 process.exit(fail?1:0);
